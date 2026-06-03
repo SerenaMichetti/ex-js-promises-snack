@@ -21,7 +21,7 @@ function getPostTitle(id) {
 
 getPostTitle(1)
     .then(
-        obj =>  console.log(obj) 
+        obj => console.log(obj)
     ).catch(
         error => console.error(error)
     );
@@ -67,3 +67,39 @@ getPost(1)
     .catch(
         error => console.error(error)
     );
+
+
+
+
+//     🏆 Snack 2
+// Crea la funzione lanciaDado() che restituisce una Promise che, dopo 3 secondi, genera un numero casuale tra 1 e 6.
+//  Tuttavia, nel 20% dei casi, il dado si "incastra" e la Promise va in reject.
+
+function lanciaDado() {
+    return new Promise((resolve, reject) => {
+        console.log('Sto lanciando il dado..')
+        setTimeout(() => {
+            console.log('Ho lanciato il dado')
+            //controllo se il dado si è incastrato
+            const value = Math.floor(Math.random() * 100) + 1;
+            if (value <= 20) {
+                reject('Il dado si è incastrato')
+            } else {
+                const newValue = Math.floor(Math.random() * 6) + 1;
+                resolve(`Il risultato è: ${newValue} `)
+            }
+        }, 3000)
+    })
+
+}
+
+lanciaDado()
+.then(value => console.log(value))
+.catch(error => console.error(error))
+
+
+
+
+// 🎯 Bonus: HOF con closure per memorizzare l'ultimo lancio
+// Modifica la funzione in creaLanciaDado(), che restituisce una closure che memorizza l'ultimo risultato.
+//  Se il numero esce due volte di fila, stampa "Incredibile!".
