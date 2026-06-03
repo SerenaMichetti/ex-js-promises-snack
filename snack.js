@@ -75,27 +75,46 @@ getPost(1)
 // Crea la funzione lanciaDado() che restituisce una Promise che, dopo 3 secondi, genera un numero casuale tra 1 e 6.
 //  Tuttavia, nel 20% dei casi, il dado si "incastra" e la Promise va in reject.
 
-function lanciaDado() {
-    return new Promise((resolve, reject) => {
-        console.log('Sto lanciando il dado..')
-        setTimeout(() => {
-            console.log('Ho lanciato il dado')
-            //controllo se il dado si è incastrato
-            const value = Math.floor(Math.random() * 100) + 1;
-            if (value <= 20) {
-                reject('Il dado si è incastrato')
-            } else {
-                const newValue = Math.floor(Math.random() * 6) + 1;
-                resolve(`Il risultato è: ${newValue} `)
-            }
-        }, 3000)
-    })
+const creaLanciaDado = () => {
+
+    let lastValue = null
+
+    return function () {
+        return new Promise((resolve, reject) => {
+            console.log('Sto lanciando il dado..')
+            setTimeout(() => {
+                console.log('Ho lanciato il dado')
+                //controllo se il dado si è incastrato
+                const value = Math.floor(Math.random() * 100) + 1;
+                if (value <= 20) {
+                    lastValue = null
+                    reject('Il dado si è incastrato')
+                } else {
+                    const newValue = Math.floor(Math.random() * 6) + 1;
+                    if (newValue === lastValue) {
+                        console.log('incredibile')
+                    }
+                    lastValue = newValue
+                    resolve(`Il risultato è: ${newValue} `)
+                }
+            }, 3000)
+        })
+    }
 
 }
 
-lanciaDado()
-.then(value => console.log(value))
-.catch(error => console.error(error))
+const lanciaUltimoDado = creaLanciaDado()
+
+lanciaUltimoDado()
+    .then(value => {
+        console.log(value)
+        lanciaUltimoDado()
+            .then(value => console.log(value))
+            .catch(error => console.error(error))
+    })
+    .catch(error => console.error(error))
+
+
 
 
 
